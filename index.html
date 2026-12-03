@@ -29,36 +29,21 @@
     .door {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #6b4a2b, #4a3018);
+      background: url("assets/未命名作品 4.png") center / cover no-repeat;
       border: 2px solid #2e1e0f;
       transform-origin: left center;
       transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .door.open {
       transform: rotateY(-105deg);
-    }
-    .knob {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #f5d67a, #a67c00);
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
 <body>
   <div class="scene">
     <div class="doorway">
-      <div class="door" id="door" onclick="openDoor()">
-        <div class="knob"></div>
-      </div>
+      <div class="door" id="door" onclick="openDoor()"></div>
     </div>
   </div>
   <script>
