@@ -216,8 +216,13 @@
       transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
     }
     .welcome.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) rotate(-4deg) scale(1);
+      animation: welcomePop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+    }
+    @keyframes welcomePop {
+      0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(0.3); }
+      55%  { opacity: 1; transform: translate(-50%, -50%) rotate(2deg) scale(1.15); }
+      75%  { transform: translate(-50%, -50%) rotate(-6deg) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
     }
     .clock-hands {
       position: absolute;
