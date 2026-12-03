@@ -97,6 +97,19 @@
     .kitchen.active {
       pointer-events: auto;
     }
+    .backdoor {
+      position: absolute;
+      left: 18%;
+      top: 37%;
+      width: 16%;
+      height: 40%;
+      z-index: 9;
+      cursor: pointer;
+      pointer-events: none;
+    }
+    .backdoor.active {
+      pointer-events: auto;
+    }
     .food {
       position: absolute;
       inset: 0;
@@ -217,6 +230,7 @@
     <div class="hotspot" id="hotspot" onclick="openDoor()"></div>
     <div class="kitchen" id="kitchen" onclick="showGrandma()"></div>
     <img class="food" id="food" src="assets/IMG_6925.jpg" alt="Grandma with food">
+    <div class="backdoor" id="backdoor" onclick="goBack()" title="Go back"></div>
     <div class="sticker" id="sticker" onclick="tearSticker()" title="Peel me">
       <div class="sticker-flip">
         <svg class="sticker-face sticker-front" viewBox="0 0 100 100" aria-label="Star sticker">
@@ -254,6 +268,7 @@
         document.getElementById("room").classList.add("show");
         document.getElementById("sticker").classList.add("visible");
         document.getElementById("clock-hands").classList.add("visible");
+        document.getElementById("backdoor").classList.add("active");
       }, 1400);
       setTimeout(() => {
         document.getElementById("kitchen").classList.add("active");
@@ -267,6 +282,30 @@
     }
     function tearSticker() {
       document.getElementById("sticker").classList.add("torn");
+    }
+    function goBack() {
+      document.getElementById("room").classList.remove("show");
+      document.getElementById("kitchen").classList.remove("active");
+      document.getElementById("backdoor").classList.remove("active");
+      const reset = [
+        ["grandma", ["show"]],
+        ["food", ["show"]],
+        ["sticker", ["visible", "torn"]],
+        ["clock-hands", ["visible"]],
+        ["door", ["open"]],
+        ["hotspot", ["done"]],
+      ];
+      reset.forEach(([id, classes]) => {
+        const el = document.getElementById(id);
+        el.style.transition = "none";
+        el.style.animation = "none";
+        classes.forEach((cls) => el.classList.remove(cls));
+        void el.offsetWidth;
+        el.style.transition = "";
+        el.style.animation = "";
+      });
+      opened = false;
+      served = false;
     }
     function updateClock() {
       const now = new Date();
