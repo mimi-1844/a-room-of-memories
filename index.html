@@ -5,46 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Room of Memories</title>
   <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
     body {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      margin: 0;
-      font-family: sans-serif;
-      background: #1a1a1a;
+    }
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      perspective: 1600px;
+      perspective-origin: 58.13% 50%;
     }
     .scene {
-      perspective: 1200px;
+      position: absolute;
+      inset: 0;
+      background: url("assets/未命名作品 4.png") center / cover no-repeat;
+      z-index: 1;
     }
-    .doorway {
-      position: relative;
-      width: 220px;
-      height: 340px;
-      background: #000;
-      border: 8px solid #3a2a1a;
-      border-radius: 4px;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    .opening {
+      position: absolute;
+      left: 41.98%;
+      top: 22.59%;
+      width: 16.15%;
+      height: 50%;
+      background:
+        radial-gradient(ellipse at 50% 115%, #2c1f12 0%, #0b0704 42%, #000 100%);
+      box-shadow: inset 0 0 40px 8px rgba(0, 0, 0, 0.95);
+      z-index: 2;
     }
     .door {
       position: absolute;
       inset: 0;
-      background: url("assets/未命名作品 4.png") center / cover no-repeat;
-      border: 2px solid #2e1e0f;
-      transform-origin: left center;
-      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      transform-origin: 58.13% 50%;
+      transition: transform 1.6s cubic-bezier(0.45, 0, 0.55, 1);
+      backface-visibility: hidden;
+      pointer-events: none;
+      will-change: transform;
     }
     .door.open {
       transform: rotateY(-105deg);
     }
+    .hotspot {
+      position: absolute;
+      left: 41.98%;
+      top: 22.59%;
+      width: 16.15%;
+      height: 50%;
+      z-index: 4;
+      cursor: pointer;
+    }
+    .hotspot.done {
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <div class="doorway">
-      <div class="door" id="door" onclick="openDoor()"></div>
-    </div>
+  <div class="stage">
+    <div class="scene"></div>
+    <div class="opening"></div>
+    <img class="door" id="door" src="assets/single door.png" alt="A closed door">
+    <div class="hotspot" id="hotspot" onclick="openDoor()"></div>
   </div>
   <script>
     let opened = false;
@@ -52,6 +83,7 @@
       if (opened) return;
       opened = true;
       document.getElementById("door").classList.add("open");
+      document.getElementById("hotspot").classList.add("done");
     }
   </script>
 </body>
