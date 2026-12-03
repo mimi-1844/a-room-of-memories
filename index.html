@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Room of Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -196,6 +199,26 @@
       25%  { opacity: 0.85; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(-60%); }
     }
+    .welcome {
+      position: absolute;
+      left: 50%;
+      top: 15%;
+      z-index: 5;
+      font-family: "Schoolbell", "Comic Sans MS", cursive;
+      font-size: clamp(34px, 6vw, 76px);
+      font-weight: 400;
+      color: #fff6e5;
+      text-shadow: 0 2px 6px rgba(92, 58, 34, 0.4);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-4deg) scale(0.9);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    .welcome.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(-4deg) scale(1);
+    }
     .clock-hands {
       position: absolute;
       left: 5.9%;
@@ -244,6 +267,7 @@
         <div class="sticker-glare"></div>
       </div>
     </div>
+    <div class="welcome" id="welcome">Welcome home</div>
     <div class="clock-hands" id="clock-hands" aria-label="Clock hands">
       <svg viewBox="0 0 100 100">
         <line id="hour-hand" x1="50" y1="50" x2="50" y2="34" stroke="#111" stroke-width="3.5" stroke-linecap="round" />
@@ -263,6 +287,7 @@
       document.getElementById("hotspot").classList.add("done");
       setTimeout(() => {
         document.getElementById("grandma").classList.add("show");
+        document.getElementById("welcome").classList.add("show");
       }, 500);
       setTimeout(() => {
         document.getElementById("room").classList.add("show");
@@ -289,6 +314,7 @@
       document.getElementById("backdoor").classList.remove("active");
       const reset = [
         ["grandma", ["show"]],
+        ["welcome", ["show"]],
         ["food", ["show"]],
         ["sticker", ["visible", "torn"]],
         ["clock-hands", ["visible"]],
