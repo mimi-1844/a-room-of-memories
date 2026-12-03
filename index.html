@@ -12,19 +12,61 @@
       height: 100vh;
       margin: 0;
       font-family: sans-serif;
+      background: #1a1a1a;
     }
-    button {
-      padding: 12px 24px;
-      font-size: 16px;
+    .scene {
+      perspective: 1200px;
+    }
+    .doorway {
+      position: relative;
+      width: 220px;
+      height: 340px;
+      background: #000;
+      border: 8px solid #3a2a1a;
+      border-radius: 4px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+    .door {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #6b4a2b, #4a3018);
+      border: 2px solid #2e1e0f;
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .door.open {
+      transform: rotateY(-105deg);
+    }
+    .knob {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5d67a, #a67c00);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
 <body>
-  <button onclick="hello()">Click me</button>
+  <div class="scene">
+    <div class="doorway">
+      <div class="door" id="door" onclick="openDoor()">
+        <div class="knob"></div>
+      </div>
+    </div>
+  </div>
   <script>
-    function hello() {
-      alert("Hello!");
+    let opened = false;
+    function openDoor() {
+      if (opened) return;
+      opened = true;
+      document.getElementById("door").classList.add("open");
     }
   </script>
 </body>
