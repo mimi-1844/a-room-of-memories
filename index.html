@@ -363,6 +363,12 @@
       opacity: 1;
       transform: scale(1.1);
     }
+    @media (pointer: fine) {
+      html.custom-cursor-active,
+      html.custom-cursor-active * {
+        cursor: none !important;
+      }
+    }
     .cursor-star {
       position: fixed;
       top: 0;
@@ -633,8 +639,16 @@
 
     function enableCursorEffects() {
       if (!finePointer.matches) return;
-      window.addEventListener("pointermove", (e) => {
+      const showCursor = () => {
+        document.documentElement.classList.add("custom-cursor-active");
         cursorStar.style.opacity = "1";
+      };
+      const hideCursor = () => {
+        document.documentElement.classList.remove("custom-cursor-active");
+        cursorStar.style.opacity = "0";
+      };
+      window.addEventListener("pointermove", (e) => {
+        showCursor();
         cursorStar.style.transform = "translate(" + e.clientX + "px, " + e.clientY + "px)";
         const now = performance.now();
         if (now - lastTrail > 28) {
@@ -643,14 +657,13 @@
         }
       });
       window.addEventListener("pointerdown", (e) => {
+        showCursor();
         spawnBurst(e.clientX, e.clientY);
       });
-      window.addEventListener("pointerleave", () => {
-        cursorStar.style.opacity = "0";
-      });
-      window.addEventListener("pointerenter", () => {
-        cursorStar.style.opacity = "1";
-      });
+      window.addEventListener("pointerleave", hideCursor);
+      window.addEventListener("pointerenter", showCursor);
+      window.addEventListener("blur", hideCursor);
+      document.addEventListener("mouseleave", hideCursor);
     }
 
     enableCursorEffects();
