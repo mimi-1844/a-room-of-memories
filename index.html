@@ -45,6 +45,24 @@
     .room.show {
       display: block;
     }
+    .photos-art {
+      position: absolute;
+      inset: 0;
+      z-index: 13;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      filter: none;
+      transition: opacity 0.6s ease, filter 0.35s ease;
+    }
+    .room.show ~ .photos-art {
+      opacity: 1;
+    }
+    .photos-art.nearby {
+      filter: drop-shadow(0 0 3px rgba(255, 238, 190, 0.95)) drop-shadow(0 0 9px rgba(255, 208, 126, 0.7)) drop-shadow(0 0 18px rgba(255, 190, 100, 0.35));
+    }
     .grandma {
       position: absolute;
       inset: 0;
@@ -303,8 +321,8 @@
     }
     .sticker {
       position: absolute;
-      bottom: 5%;
-      right: 5%;
+      bottom: 7%;
+      right: 7%;
       width: clamp(60px, 9%, 110px);
       aspect-ratio: 1;
       z-index: 9;
@@ -818,6 +836,7 @@
   <div class="stage">
     <div class="scene"></div>
     <div class="room" id="room"></div>
+    <img class="photos-art" src="assets/photos.PNG" alt="">
     <img class="boombox-art paused" id="boombox-paused" src="assets/radio_normal.PNG" alt="">
     <img class="boombox-art" id="boombox-playing" src="assets/radio_open.PNG" alt="">
     <button class="boombox-hitarea" id="boombox-hitarea" type="button" aria-label="Play or pause audio" title="Play / Pause" onclick="toggleAudio()"></button>
@@ -927,6 +946,7 @@
     const boomboxPlaying = document.getElementById("boombox-playing");
     const foodImage = document.getElementById("food");
     const musicNotes = document.getElementById("music-notes");
+    const photosArt = document.querySelector(".photos-art");
     const audioCutoff = 119;
     let audioCutoffHandled = false;
     let audioLoopEnabled = false;
@@ -964,6 +984,46 @@
         }
       } catch (error) {
         // Keep the main music working if Web Audio is unavailable.
+      }
+    }
+    function playDoorCreak() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!tapeClickContext) tapeClickContext = new AudioContext();
+        const playCreak = () => {
+          const now = tapeClickContext.currentTime;
+          const clack = tapeClickContext.createOscillator();
+          const clackGain = tapeClickContext.createGain();
+          clack.type = "square";
+          clack.frequency.setValueAtTime(1050, now);
+          clack.frequency.exponentialRampToValueAtTime(180, now + 0.075);
+          clackGain.gain.setValueAtTime(0.0001, now);
+          clackGain.gain.exponentialRampToValueAtTime(0.22, now + 0.004);
+          clackGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+          clack.connect(clackGain).connect(tapeClickContext.destination);
+          clack.start(now);
+          clack.stop(now + 0.1);
+
+          const creak = tapeClickContext.createOscillator();
+          const creakGain = tapeClickContext.createGain();
+          creak.type = "sawtooth";
+          creak.frequency.setValueAtTime(170, now + 0.06);
+          creak.frequency.exponentialRampToValueAtTime(52, now + 0.95);
+          creakGain.gain.setValueAtTime(0.0001, now + 0.06);
+          creakGain.gain.exponentialRampToValueAtTime(0.16, now + 0.16);
+          creakGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.02);
+          creak.connect(creakGain).connect(tapeClickContext.destination);
+          creak.start(now + 0.06);
+          creak.stop(now + 1.05);
+        };
+        if (tapeClickContext.state === "suspended") {
+          tapeClickContext.resume().then(playCreak).catch(() => {});
+        } else {
+          playCreak();
+        }
+      } catch (error) {
+        // Keep the door animation working if Web Audio is unavailable.
       }
     }
     function setGrandmaMood(isSinging) {
@@ -1072,6 +1132,7 @@
     function openDoor() {
       if (opened) return;
       opened = true;
+      playDoorCreak();
       document.getElementById("door").classList.add("open");
       document.getElementById("hotspot").classList.add("done");
       setTimeout(() => {
@@ -1299,10 +1360,17 @@
         document.documentElement.classList.remove("custom-cursor-active");
         cursorStar.style.opacity = "0";
         cursorStar.classList.remove("interactive");
+        photosArt.classList.remove("nearby");
       };
       window.addEventListener("pointermove", (e) => {
         showCursor();
         debugPos = getStagePoint(e.clientX, e.clientY);
+        photosArt.classList.toggle(
+          "nearby",
+          document.getElementById("room").classList.contains("show") &&
+          debugPos.x >= 72 && debugPos.x <= 100 &&
+          debugPos.y >= 12 && debugPos.y <= 54
+        );
         if (debugMode) updateDebugCoords();
         cursorStar.style.transform = "translate(" + e.clientX + "px, " + e.clientY + "px)";
         cursorStar.classList.toggle("interactive", isInteractiveTarget(e.target));
