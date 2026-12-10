@@ -63,6 +63,80 @@
     .photos-art.nearby {
       filter: drop-shadow(0 0 3px rgba(255, 238, 190, 0.95)) drop-shadow(0 0 9px rgba(255, 208, 126, 0.7)) drop-shadow(0 0 18px rgba(255, 190, 100, 0.35));
     }
+    .photos-hitarea {
+      position: absolute;
+      left: 76%;
+      top: 15%;
+      width: 24%;
+      height: 38%;
+      z-index: 14;
+      display: block;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .room.show ~ .photos-hitarea {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    .photo-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10002;
+      place-items: center;
+      padding: 7vh 10vw;
+      background: rgba(28, 20, 15, 0.72);
+    }
+    .photo-page:target {
+      display: grid;
+    }
+    .photo-card {
+      position: relative;
+      width: min(70vw, 560px);
+      height: min(74vh, 650px);
+      padding: 10px;
+      background: #fffaf0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      transform: rotate(-2deg);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .photo-page:nth-of-type(2) .photo-card { transform: rotate(2deg); }
+    .photo-page:nth-of-type(3) .photo-card { transform: rotate(-1deg); }
+    .photo-page:nth-of-type(4) .photo-card { transform: rotate(3deg); }
+    .photo-nav,
+    .photo-close {
+      position: absolute;
+      z-index: 2;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 248, 231, 0.88);
+      color: #5c4028;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+    .photo-nav {
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      font: 30px/42px Georgia, serif;
+      transform: translateY(-50%);
+    }
+    .photo-nav.prev { left: -68px; }
+    .photo-nav.next { right: -68px; }
+    .photo-close {
+      top: 20px;
+      right: 28px;
+      width: 42px;
+      height: 42px;
+      font: 32px/39px Georgia, serif;
+    }
     .grandma {
       position: absolute;
       inset: 0;
@@ -762,7 +836,7 @@
       height: 30px;
       margin: -2px 0 0 -2px;
       pointer-events: none;
-      z-index: 10000;
+      z-index: 10003;
       opacity: 0;
       transition: opacity 0.25s ease;
       will-change: transform;
@@ -837,6 +911,7 @@
     <div class="scene"></div>
     <div class="room" id="room"></div>
     <img class="photos-art" src="assets/photos.PNG" alt="">
+    <a class="photos-hitarea" href="#photo-1" aria-label="Open photos"></a>
     <img class="boombox-art paused" id="boombox-paused" src="assets/radio_normal.PNG" alt="">
     <img class="boombox-art" id="boombox-playing" src="assets/radio_open.PNG" alt="">
     <button class="boombox-hitarea" id="boombox-hitarea" type="button" aria-label="Play or pause audio" title="Play / Pause" onclick="toggleAudio()"></button>
@@ -909,6 +984,38 @@
         <line id="second-hand" x1="50" y1="56" x2="50" y2="22" stroke="#d11" stroke-width="1.6" stroke-linecap="round" />
         <circle cx="50" cy="50" r="2.5" fill="#111" />
       </svg>
+    </div>
+  </div>
+  <div class="photo-page" id="photo-1">
+    <div class="photo-card">
+      <a class="photo-close" href="#" aria-label="Close photos">×</a>
+      <a class="photo-nav prev" href="#photo-4" aria-label="Previous photo">‹</a>
+      <a class="photo-nav next" href="#photo-2" aria-label="Next photo">›</a>
+      <img src="assets/photo1.JPG" alt="Photo 1">
+    </div>
+  </div>
+  <div class="photo-page" id="photo-2">
+    <div class="photo-card">
+      <a class="photo-close" href="#" aria-label="Close photos">×</a>
+      <a class="photo-nav prev" href="#photo-1" aria-label="Previous photo">‹</a>
+      <a class="photo-nav next" href="#photo-3" aria-label="Next photo">›</a>
+      <img src="assets/photo2.jpg" alt="Photo 2">
+    </div>
+  </div>
+  <div class="photo-page" id="photo-3">
+    <div class="photo-card">
+      <a class="photo-close" href="#" aria-label="Close photos">×</a>
+      <a class="photo-nav prev" href="#photo-2" aria-label="Previous photo">‹</a>
+      <a class="photo-nav next" href="#photo-4" aria-label="Next photo">›</a>
+      <img src="assets/photo3.JPG" alt="Photo 3">
+    </div>
+  </div>
+  <div class="photo-page" id="photo-4">
+    <div class="photo-card">
+      <a class="photo-close" href="#" aria-label="Close photos">×</a>
+      <a class="photo-nav prev" href="#photo-3" aria-label="Previous photo">‹</a>
+      <a class="photo-nav next" href="#photo-1" aria-label="Next photo">›</a>
+      <img src="assets/photo4.JPG" alt="Photo 4">
     </div>
   </div>
   <div class="clock-modal" id="clock-modal" aria-hidden="true" onclick="closeClock(event)">
