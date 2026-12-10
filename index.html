@@ -212,16 +212,25 @@
     }
     .door-plate::before { left: 10%; }
     .door-plate::after { right: 10%; }
-    .door-plate-number {
+    .door-plate::before,
+    .door-plate::after {
+      display: none;
+    }
+    .door-plate-number-svg {
+      display: block;
+      width: 92%;
+      height: 84%;
+      overflow: visible;
+    }
+    .door-plate-number-svg text {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(7px, 0.72vw, 14px);
-      line-height: 1;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #7a5a32;
-      text-shadow: 0 0.6px 0 rgba(255, 246, 225, 0.75), 0 -0.5px 0 rgba(90, 62, 28, 0.25);
-      transform: translateY(0.02em);
-      padding-left: 0.12em;
+      letter-spacing: 0;
+      fill: #7a5a32;
+      stroke: rgba(255, 246, 225, 0.42);
+      stroke-width: 0.7px;
+      paint-order: stroke fill;
     }
     .hotspot {
       position: absolute;
@@ -1152,7 +1161,9 @@
     <div class="door" id="door">
       <img class="door-img" src="assets/single door.png" alt="A closed door">
       <div class="door-plate" aria-label="801">
-        <span class="door-plate-number">801</span>
+        <svg class="door-plate-number-svg" viewBox="0 0 100 32" aria-hidden="true">
+          <text x="50" y="23" text-anchor="middle">801</text>
+        </svg>
       </div>
     </div>
     <button class="paper-ball" id="paper-ball" type="button" aria-label="Open note" onclick="openNote()">
