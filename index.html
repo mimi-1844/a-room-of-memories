@@ -84,9 +84,15 @@
       height: 50%;
       z-index: 5;
       cursor: pointer;
+      border-radius: 4px;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .hotspot.done {
       pointer-events: none;
+    }
+    .hotspot:not(.done):hover {
+      background-color: rgba(255, 244, 214, 0.03);
+      box-shadow: 0 0 14px 6px rgba(255, 236, 196, 0.34), 0 0 34px 16px rgba(255, 226, 170, 0.16);
     }
     .kitchen {
       position: absolute;
@@ -97,22 +103,47 @@
       z-index: 7;
       cursor: pointer;
       pointer-events: none;
+      border-radius: 6px;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .kitchen.active {
       pointer-events: auto;
     }
+    .kitchen.active:hover {
+      background-color: rgba(255, 244, 214, 0.04);
+      box-shadow: 0 0 6px 2px rgba(255, 236, 196, 0.6), 0 0 16px 6px rgba(255, 226, 170, 0.3);
+    }
     .backdoor {
       position: absolute;
-      left: 18%;
-      top: 37%;
-      width: 16%;
-      height: 40%;
+      left: 15.35%;
+      top: 9.54%;
+      width: 12.23%;
+      height: 58.7%;
       z-index: 9;
       cursor: pointer;
       pointer-events: none;
+      clip-path: polygon(2.29% 0%, 98.94% 7.41%, 100% 88.08%, 0% 100%);
     }
     .backdoor.active {
       pointer-events: auto;
+    }
+    .backdoor-outline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      filter: blur(0.8px);
+    }
+    .backdoor-outline polygon {
+      fill: rgba(255, 244, 214, 0.05);
+      stroke: rgba(255, 236, 196, 0.8);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+    }
+    .backdoor.active:hover .backdoor-outline {
+      opacity: 1;
     }
     .food {
       position: absolute;
@@ -369,6 +400,44 @@
         cursor: none !important;
       }
     }
+    .debug-coords {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10002;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(28, 24, 20, 0.82);
+      color: #fff6df;
+      font: 12px/1.45 monospace;
+      letter-spacing: 0.2px;
+      display: none;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .debug-coords.show {
+      display: block;
+    }
+    .debug-toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 10002;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: rgba(28, 24, 20, 0.88);
+      color: #fff6df;
+      font: 12px/1.4 monospace;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .debug-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
     .cursor-star {
       position: fixed;
       top: 0;
@@ -387,6 +456,14 @@
       width: 100%;
       height: 100%;
       display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      transform-origin: 25% 20%;
+    }
+    .cursor-star.interactive {
+      filter: drop-shadow(0 0 6px rgba(255, 250, 230, 1)) drop-shadow(0 0 14px rgba(255, 224, 150, 0.95)) drop-shadow(0 0 24px rgba(255, 214, 130, 0.65));
+    }
+    .cursor-star.interactive svg {
+      transform: scale(1.18);
     }
     .sparkle {
       position: fixed;
@@ -472,7 +549,11 @@
     <div class="hotspot" id="hotspot" onclick="openDoor()"></div>
     <div class="kitchen" id="kitchen" onclick="showGrandma()"></div>
     <img class="food" id="food" src="assets/IMG_6925.jpg" alt="Grandma with food">
-    <div class="backdoor" id="backdoor" onclick="goBack()" title="Go back"></div>
+    <div class="backdoor" id="backdoor" onclick="goBack()" title="Go back">
+      <svg class="backdoor-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="2.29,0 98.94,7.41 100,88.08 0,100"></polygon>
+      </svg>
+    </div>
     <div class="sticker" id="sticker" onclick="tearSticker()" title="Peel me">
       <div class="sticker-flip">
         <svg class="sticker-face sticker-front" viewBox="0 0 100 100" aria-label="Star sticker">
@@ -503,6 +584,8 @@
       <path d="M5 4L10 9.5L8.6 10.5L5 4Z" fill="#fffdf7" fill-opacity="0.9"/>
     </svg>
   </div>
+  <div class="debug-coords" id="debug-coords" aria-hidden="true">debug: x 0, y 0</div>
+  <div class="debug-toast" id="debug-toast" aria-live="polite"></div>
   <script>
     let opened = false;
     let served = false;
@@ -602,6 +685,61 @@
     const finePointer = window.matchMedia("(pointer: fine)");
     let lastTrail = 0;
 
+    const debugCoords = document.getElementById("debug-coords");
+    const debugToast = document.getElementById("debug-toast");
+    let debugMode = false;
+    let debugPos = { x: 0, y: 0, px: 0, py: 0 };
+
+    function showDebugToast(message) {
+      debugToast.textContent = message;
+      debugToast.classList.add("show");
+      clearTimeout(showDebugToast.timer);
+      showDebugToast.timer = setTimeout(() => debugToast.classList.remove("show"), 1400);
+    }
+
+    function getStagePoint(clientX, clientY) {
+      const stage = document.querySelector(".stage");
+      const rect = stage.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 100;
+      const y = ((clientY - rect.top) / rect.height) * 100;
+      return { x, y, px: clientX - rect.left, py: clientY - rect.top };
+    }
+
+    function updateDebugCoords() {
+      debugCoords.textContent = "stage: x " + debugPos.x.toFixed(2) + "% (" + Math.round(debugPos.px) + "px), y " + debugPos.y.toFixed(2) + "% (" + Math.round(debugPos.py) + "px)";
+    }
+
+    async function copyDebugCoords() {
+      const text = "x: " + debugPos.x.toFixed(2) + "%, y: " + debugPos.y.toFixed(2) + "%";
+      try {
+        await navigator.clipboard.writeText(text);
+        showDebugToast("Copied: " + text);
+      } catch (err) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        showDebugToast("Copied: " + text);
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      debugMode = !debugMode;
+      debugCoords.classList.toggle("show", debugMode);
+      if (debugMode) {
+        updateDebugCoords();
+      } else {
+        copyDebugCoords();
+      }
+    });
+
     function spawnSparkle(x, y, opts) {
       const sparkle = document.createElement("div");
       sparkle.className = "sparkle" + (opts && opts.dot ? " dot" : "");
@@ -637,6 +775,23 @@
       }
     }
 
+    function isInteractiveTarget(target) {
+      if (!(target instanceof Element)) return false;
+      const note = document.getElementById("paper-note");
+      const paperBall = document.getElementById("paper-ball");
+      const sticker = document.getElementById("sticker");
+      const backdoor = document.getElementById("backdoor");
+      const kitchen = document.getElementById("kitchen");
+      const hotspot = document.getElementById("hotspot");
+      if (target.closest(".note-close")) return note.classList.contains("show");
+      if (target.closest("#paper-ball")) return !noteOpen && !paperBall.classList.contains("hidden") && !paperBall.classList.contains("opening");
+      if (target.closest("#sticker")) return sticker.classList.contains("visible") && !sticker.classList.contains("torn");
+      if (target.closest("#backdoor")) return backdoor.classList.contains("active");
+      if (target.closest("#kitchen")) return kitchen.classList.contains("active");
+      if (target.closest("#hotspot")) return !hotspot.classList.contains("done");
+      return false;
+    }
+
     function enableCursorEffects() {
       if (!finePointer.matches) return;
       const showCursor = () => {
@@ -646,10 +801,14 @@
       const hideCursor = () => {
         document.documentElement.classList.remove("custom-cursor-active");
         cursorStar.style.opacity = "0";
+        cursorStar.classList.remove("interactive");
       };
       window.addEventListener("pointermove", (e) => {
         showCursor();
+        debugPos = getStagePoint(e.clientX, e.clientY);
+        if (debugMode) updateDebugCoords();
         cursorStar.style.transform = "translate(" + e.clientX + "px, " + e.clientY + "px)";
+        cursorStar.classList.toggle("interactive", isInteractiveTarget(e.target));
         const now = performance.now();
         if (now - lastTrail > 28) {
           lastTrail = now;
