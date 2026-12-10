@@ -282,6 +282,208 @@
       background-color: rgba(255, 244, 214, 0.07);
       box-shadow: 0 0 8px 3px rgba(255, 236, 196, 0.8), 0 0 22px 9px rgba(255, 226, 170, 0.45);
     }
+    .warm-range-highlight {
+      position: absolute;
+      left: 31.59%;
+      top: 26.18%;
+      width: 14.97%;
+      height: 11.74%;
+      z-index: 11;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .warm-range-highlight svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: blur(0.7px) drop-shadow(0 0 5px rgba(255, 236, 196, 0.95));
+    }
+    .warm-range-highlight polygon {
+      fill: rgba(255, 244, 214, 0.07);
+      stroke: rgba(255, 244, 214, 0.95);
+      stroke-width: 2.6;
+      vector-effect: non-scaling-stroke;
+    }
+    .warm-range-highlight.nearby {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgba(255, 236, 196, 0.72)) drop-shadow(0 0 18px rgba(255, 214, 130, 0.42));
+    }
+    .warm-range-highlight.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .room.show ~ .warm-range-highlight {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .shelf {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    .shelf.show {
+      opacity: 1;
+    }
+    .shelf-close {
+      position: absolute;
+      top: 3.5%;
+      right: 3.5%;
+      z-index: 31;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 248, 231, 0.9);
+      color: #5c4028;
+      font: 32px/40px Georgia, serif;
+      text-align: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+    .shelf-close:hover {
+      transform: scale(1.08);
+      background: rgba(255, 252, 242, 0.98);
+    }
+    .shelf.show ~ .shelf-close {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .luck-cat-hitarea {
+      position: absolute;
+      left: 1%;
+      top: 17%;
+      width: 24%;
+      height: 74%;
+      z-index: 32;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: none;
+    }
+    .shelf.show ~ .luck-cat-hitarea {
+      pointer-events: auto;
+    }
+    .luck-message {
+      position: absolute;
+      left: 9%;
+      top: 11%;
+      z-index: 33;
+      max-width: 25%;
+      padding: 12px 18px 10px;
+      border: 2px solid rgba(122, 87, 58, 0.45);
+      border-radius: 48% 52% 46% 54%;
+      background: rgba(255, 246, 221, 0.94);
+      color: #6a4630;
+      font: 700 clamp(18px, 2.2vw, 31px)/1.08 "Schoolbell", "Comic Sans MS", cursive;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(69, 43, 27, 0.2), 0 0 18px rgba(255, 220, 154, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) rotate(-4deg) scale(0.75);
+    }
+    .luck-message.show {
+      animation: luckMessageIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    }
+    .toy-cat-hitarea {
+      position: absolute;
+      left: 24%;
+      top: 17%;
+      width: 41%;
+      height: 79%;
+      z-index: 32;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: none;
+    }
+    .shelf.show ~ .toy-cat-hitarea {
+      pointer-events: auto;
+    }
+    .toy-message {
+      position: absolute;
+      left: 21%;
+      top: 49%;
+      z-index: 33;
+      max-width: 25%;
+      padding: 12px 18px 10px;
+      border: 2px solid rgba(122, 87, 58, 0.45);
+      border-radius: 52% 48% 54% 46%;
+      background: rgba(255, 246, 221, 0.94);
+      color: #6a4630;
+      font: 700 clamp(18px, 2.2vw, 31px)/1.08 "Schoolbell", "Comic Sans MS", cursive;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(69, 43, 27, 0.2), 0 0 18px rgba(255, 220, 154, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) rotate(3deg) scale(0.75);
+    }
+    .toy-message.show {
+      animation: toyMessageIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    }
+    .tea-hitarea {
+      position: absolute;
+      left: 76%;
+      top: 45%;
+      width: 23%;
+      height: 45%;
+      z-index: 32;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: none;
+    }
+    .shelf.show ~ .tea-hitarea {
+      pointer-events: auto;
+    }
+    .tea-message {
+      position: absolute;
+      left: 68%;
+      top: 31%;
+      z-index: 33;
+      max-width: 28%;
+      padding: 12px 18px 10px;
+      border: 2px solid rgba(122, 87, 58, 0.45);
+      border-radius: 48% 52% 46% 54%;
+      background: rgba(255, 246, 221, 0.94);
+      color: #6a4630;
+      font: 700 clamp(18px, 2.2vw, 31px)/1.08 "Schoolbell", "Comic Sans MS", cursive;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(69, 43, 27, 0.2), 0 0 18px rgba(255, 220, 154, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) rotate(-3deg) scale(0.75);
+    }
+    .tea-message.show {
+      animation: teaMessageIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    }
+    @keyframes teaMessageIn {
+      0% { opacity: 0; transform: translateY(12px) rotate(-3deg) scale(0.75); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(2deg) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
+    }
+    @keyframes toyMessageIn {
+      0% { opacity: 0; transform: translateY(12px) rotate(3deg) scale(0.75); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(-2deg) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) rotate(1deg) scale(1); }
+    }
+    @keyframes luckMessageIn {
+      0% { opacity: 0; transform: translateY(12px) rotate(-4deg) scale(0.75); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(2deg) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); }
+    }
     .backdoor {
       position: absolute;
       left: 15.35%;
@@ -537,111 +739,43 @@
     }
     .flat-clock {
       position: relative;
-      width: min(68vw, 360px);
+      width: min(68vw, 420px);
       aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, #ff6d55, #d32626 62%, #8e171b);
-      border: 12px solid #171313;
-      box-shadow: 0 12px 30px rgba(30, 18, 8, 0.4), inset 0 0 0 5px rgba(255, 220, 190, 0.28);
+      overflow: visible;
       transform: scale(0.7) rotate(-8deg);
       transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2);
     }
     .clock-modal.show .flat-clock {
       transform: scale(1) rotate(-2deg);
     }
-    .flat-clock::before {
-      content: "";
-      position: absolute;
-      inset: 7%;
-      border: 3px solid rgba(0, 0, 0, 0.55);
-      border-radius: 50%;
-    }
-    .flat-clock::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 28%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #171313;
-      transform: translate(-50%, -50%);
-    }
-    .flat-clock-face {
+    .flat-clock-ladybug {
       position: absolute;
       inset: 0;
-    }
-    .flat-clock-face::before {
-      position: absolute;
-      inset: 13% 12%;
-      content: "";
-    }
-    .clock-spot {
-      position: absolute;
-      z-index: 2;
-      width: 16%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #171313;
-      color: #fff8e8;
-      font: 700 clamp(12px, 2vw, 21px)/1 Georgia, serif;
-    }
-    .clock-spot:nth-child(1) { left: 50%; top: 12%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(2) { left: 70%; top: 17%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(3) { left: 84%; top: 30%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(4) { left: 88%; top: 50%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(5) { left: 82%; top: 70%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(6) { left: 70%; top: 84%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(7) { left: 30%; top: 84%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(8) { left: 18%; top: 70%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(9) { left: 12%; top: 50%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(10) { left: 16%; top: 30%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(11) { left: 30%; top: 17%; transform: translate(-50%, -50%); }
-    .clock-spot:nth-child(12) { left: 50%; top: 12%; transform: translate(-50%, -50%); }
-    .flat-clock-antenna {
-      position: absolute;
-      z-index: -1;
-      top: -15%;
-      width: 8%;
-      height: 24%;
-      border: 7px solid #171313;
-      border-bottom: 0;
-      border-radius: 50% 50% 0 0;
-    }
-    .flat-clock-antenna.left { left: 24%; transform: rotate(-28deg); }
-    .flat-clock-antenna.right { right: 24%; transform: rotate(28deg); }
-    .flat-clock-antenna::after {
-      content: "";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      width: 14px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #171313;
-      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
     }
     .flat-clock-hand {
       position: absolute;
       z-index: 3;
       left: 50%;
-      bottom: 50%;
+      bottom: 49%;
       width: 5px;
-      height: 29%;
+      height: 21%;
       border-radius: 4px;
       background: #2e2015;
       transform-origin: 50% 100%;
       transform: translateX(-50%) rotate(35deg);
     }
     .flat-clock-hand.minute {
-      height: 38%;
+      height: 29%;
       width: 4px;
       transform: translateX(-50%) rotate(120deg);
     }
     .flat-clock-hand.second {
-      height: 42%;
+      height: 33%;
       width: 2px;
       background: #a83224;
       transform: translateX(-50%) rotate(210deg);
@@ -650,7 +784,7 @@
       position: absolute;
       z-index: 4;
       left: 50%;
-      top: 50%;
+      top: 51%;
       width: 16px;
       height: 16px;
       border-radius: 50%;
@@ -953,7 +1087,20 @@
         <polygon points="0.60,0.80 100,0 94.99,100 0,85.35"></polygon>
       </svg>
     </div>
+    <div class="warm-range-highlight" id="warm-range-highlight" aria-hidden="true" onclick="revealShelf()">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon points="0,0 100,24.19 98.93,100 1.20,74.17"></polygon>
+      </svg>
+    </div>
     <img class="food" id="food" src="assets/grandma_normal.PNG" alt="">
+    <img class="shelf" id="shelf" src="assets/shelf.png" alt="">
+    <button class="shelf-close" id="shelf-close" type="button" aria-label="Close shelf" onclick="closeShelf(event)">×</button>
+    <button class="luck-cat-hitarea" id="luck-cat-hitarea" type="button" aria-label="Ask the lucky cat" onclick="showLuckMessage()"></button>
+    <button class="toy-cat-hitarea" id="toy-cat-hitarea" type="button" aria-label="Ask the white cat" onclick="showToyMessage()"></button>
+    <button class="tea-hitarea" id="tea-hitarea" type="button" aria-label="Ask about the tea" onclick="showTeaMessage()"></button>
+    <div class="luck-message" id="luck-message" aria-live="polite">need some luck huh?</div>
+    <div class="toy-message" id="toy-message" aria-live="polite">my fav toy</div>
+    <div class="tea-message" id="tea-message" aria-live="polite">want some tea?</div>
     <div class="music-notes" id="music-notes" aria-hidden="true">
       <span class="music-note">♪</span>
       <span class="music-note">♫</span>
@@ -1021,17 +1168,10 @@
   <div class="clock-modal" id="clock-modal" aria-hidden="true" onclick="closeClock(event)">
     <button class="clock-modal-close" type="button" aria-label="Close clock" onclick="closeClock(event)">×</button>
     <div class="flat-clock" role="img" aria-label="Enlarged flat clock" onclick="event.stopPropagation()">
-      <div class="flat-clock-antenna left"></div>
-      <div class="flat-clock-antenna right"></div>
-      <div class="flat-clock-face">
-        <span class="clock-spot">12</span><span class="clock-spot">1</span><span class="clock-spot">2</span>
-        <span class="clock-spot">3</span><span class="clock-spot">4</span><span class="clock-spot">5</span>
-        <span class="clock-spot">6</span><span class="clock-spot">7</span><span class="clock-spot">8</span>
-        <span class="clock-spot">9</span><span class="clock-spot">10</span><span class="clock-spot">11</span>
-      </div>
-      <div class="flat-clock-hand"></div>
-      <div class="flat-clock-hand minute"></div>
-      <div class="flat-clock-hand second"></div>
+      <img class="flat-clock-ladybug" src="assets/ladybug.png" alt="Ladybug clock">
+      <div class="flat-clock-hand" id="modal-hour-hand"></div>
+      <div class="flat-clock-hand minute" id="modal-minute-hand"></div>
+      <div class="flat-clock-hand second" id="modal-second-hand"></div>
       <div class="flat-clock-center"></div>
     </div>
   </div>
@@ -1054,6 +1194,7 @@
     const foodImage = document.getElementById("food");
     const musicNotes = document.getElementById("music-notes");
     const photosArt = document.querySelector(".photos-art");
+    const warmRangeHighlight = document.getElementById("warm-range-highlight");
     const audioCutoff = 119;
     let audioCutoffHandled = false;
     let audioLoopEnabled = false;
@@ -1263,6 +1404,40 @@
       document.getElementById("kitchen").classList.remove("active");
       document.getElementById("food").classList.add("show");
     }
+    function revealShelf() {
+      if (!document.getElementById("room").classList.contains("show")) return;
+      document.getElementById("shelf").classList.add("show");
+      warmRangeHighlight.classList.add("revealed");
+    }
+    function closeShelf(event) {
+      if (event) event.stopPropagation();
+      document.getElementById("shelf").classList.remove("show");
+      document.getElementById("luck-message").classList.remove("show");
+      document.getElementById("toy-message").classList.remove("show");
+      document.getElementById("tea-message").classList.remove("show");
+      warmRangeHighlight.classList.remove("revealed");
+    }
+    function showLuckMessage() {
+      if (!document.getElementById("shelf").classList.contains("show")) return;
+      const message = document.getElementById("luck-message");
+      message.classList.remove("show");
+      void message.offsetWidth;
+      message.classList.add("show");
+    }
+    function showToyMessage() {
+      if (!document.getElementById("shelf").classList.contains("show")) return;
+      const message = document.getElementById("toy-message");
+      message.classList.remove("show");
+      void message.offsetWidth;
+      message.classList.add("show");
+    }
+    function showTeaMessage() {
+      if (!document.getElementById("shelf").classList.contains("show")) return;
+      const message = document.getElementById("tea-message");
+      message.classList.remove("show");
+      void message.offsetWidth;
+      message.classList.add("show");
+    }
     function tearSticker() {
       document.getElementById("sticker").classList.add("torn");
     }
@@ -1305,6 +1480,8 @@
       });
       boomboxPlaying.classList.remove("playing");
       boomboxPaused.classList.add("paused");
+      document.getElementById("shelf").classList.remove("show");
+      warmRangeHighlight.classList.remove("nearby", "revealed");
       const reset = [
         ["grandma", ["show"]],
         ["welcome", ["show"]],
@@ -1338,6 +1515,13 @@
       setHand("hour-hand", (h + m / 60) * 30);
       setHand("minute-hand", (m + s / 60) * 6);
       setHand("second-hand", s * 6);
+      const setModalHand = (id, deg) => {
+        const hand = document.getElementById(id);
+        if (hand) hand.style.transform = "translateX(-50%) rotate(" + deg + "deg)";
+      };
+      setModalHand("modal-hour-hand", (h + m / 60) * 30);
+      setModalHand("modal-minute-hand", (m + s / 60) * 6);
+      setModalHand("modal-second-hand", s * 6);
     }
     updateClock();
     setInterval(updateClock, 1000);
@@ -1446,6 +1630,7 @@
       const hotspot = document.getElementById("hotspot");
       const clock = document.getElementById("clock-hands");
       const boombox = document.getElementById("boombox-hitarea");
+      const shelf = document.getElementById("shelf");
       if (target.closest(".note-close")) return note.classList.contains("show");
       if (target.closest("#paper-ball")) return !noteOpen && !paperBall.classList.contains("hidden") && !paperBall.classList.contains("opening");
       if (target.closest("#sticker")) return sticker.classList.contains("visible") && !sticker.classList.contains("torn");
@@ -1453,6 +1638,13 @@
       if (target.closest("#kitchen")) return kitchen.classList.contains("active");
       if (target.closest("#clock-hands")) return clock.classList.contains("visible");
       if (target.closest("#boombox-hitarea")) return boombox.classList.contains("active");
+      if (target.closest("#shelf-close")) return shelf.classList.contains("show");
+      if (target.closest("#luck-cat-hitarea")) return shelf.classList.contains("show");
+      if (target.closest("#toy-cat-hitarea")) return shelf.classList.contains("show");
+      if (target.closest("#tea-hitarea")) return shelf.classList.contains("show");
+      if (target.closest("#warm-range-highlight")) {
+        return document.getElementById("room").classList.contains("show") && !document.getElementById("shelf").classList.contains("show");
+      }
       if (target.closest("#hotspot")) return !hotspot.classList.contains("done");
       return false;
     }
@@ -1468,6 +1660,7 @@
         cursorStar.style.opacity = "0";
         cursorStar.classList.remove("interactive");
         photosArt.classList.remove("nearby");
+        warmRangeHighlight.classList.remove("nearby");
       };
       window.addEventListener("pointermove", (e) => {
         showCursor();
@@ -1477,6 +1670,13 @@
           document.getElementById("room").classList.contains("show") &&
           debugPos.x >= 72 && debugPos.x <= 100 &&
           debugPos.y >= 12 && debugPos.y <= 54
+        );
+        warmRangeHighlight.classList.toggle(
+          "nearby",
+          document.getElementById("room").classList.contains("show") &&
+          !document.getElementById("shelf").classList.contains("show") &&
+          debugPos.x >= 31.59 && debugPos.x <= 46.56 &&
+          debugPos.y >= 26.18 && debugPos.y <= 37.92
         );
         if (debugMode) updateDebugCoords();
         cursorStar.style.transform = "translate(" + e.clientX + "px, " + e.clientY + "px)";
